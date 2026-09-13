@@ -170,6 +170,8 @@ export interface Store {
 
   // admin
   adminRows(): Promise<AdminRows>;
+  // Cheapest possible round trip to the database; throws if it's unreachable.
+  ping(): Promise<void>;
 }
 
 // Minimal whole-table projections for the admin stats page.

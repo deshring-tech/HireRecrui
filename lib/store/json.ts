@@ -125,6 +125,9 @@ export const jsonStore: Store = {
   async getUserById(id) {
     return readDB().users.find((u) => u.id === id);
   },
+  async ping() {
+    readDB();
+  },
   async addUser(u) {
     tx((db) => db.users.push(u));
   },

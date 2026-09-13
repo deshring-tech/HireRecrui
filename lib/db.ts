@@ -47,6 +47,7 @@ export const updateJob = (id: string, patch: Partial<Job>) => getStore().updateJ
 // users
 export const getUserByEmail = (email: string) => getStore().getUserByEmail(email);
 export const getUserById = (id: string) => getStore().getUserById(id);
+export const pingDatabase = () => getStore().ping();
 export const addUser = (u: User) => getStore().addUser(u);
 export const updateUser = (id: string, patch: Partial<User>) => getStore().updateUser(id, patch);
 

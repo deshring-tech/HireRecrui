@@ -245,6 +245,12 @@ export const supabaseStore: Store = {
     const { data } = await db().from("users").select("*").eq("id", id).maybeSingle();
     return data ? userFromRow(data) : undefined;
   },
+
+  // Unlike the reads above, surfaces failures: a paused project must not look healthy.
+  async ping() {
+    const { error } = await db().from("users").select("id").limit(1);
+    if (error) throw new Error(`Supabase ping failed: ${error.message}`);
+  },
   async addUser(u) {
     const { error } = await db().from("users").insert({
       id: u.id,

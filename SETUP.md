@@ -39,6 +39,13 @@ ask for a migration script if you have data worth keeping.
    Environment Variables.
 3. Supabase env vars are REQUIRED on Vercel — its filesystem is ephemeral, so
    the JSON/local-disk fallback will not persist there.
+4. Set `CRON_SECRET` (any long random string). `vercel.json` schedules a daily
+   call to `/api/cron/keepalive`, which makes one tiny database request so the
+   free Supabase project isn't paused after 7 days without traffic. Check it
+   under Vercel → Project → Settings → Cron Jobs.
+
+**If Supabase was already paused:** Dashboard → your project → **Restore
+project**. Data is kept; restore within 90 days of the pause.
 
 ## Optional services
 
