@@ -9,23 +9,23 @@ const FAVICON =
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://hire-recrui.vercel.app"),
   title: {
-    default: "HireFlow AI — interactive resumes, 2-click screening",
+    default: "HireFlow AI — screen a stack of resumes in an afternoon",
     template: "%s · HireFlow AI",
   },
   description:
-    "Candidates turn their work into one shareable interactive profile. Recruiters auto-match, rank, and screen resumes in a couple of clicks.",
+    "Upload the resumes you already have. Each becomes an interactive profile, ranked against your open roles with reasons. You make every call. Free while we're testing.",
   icons: { icon: FAVICON },
   openGraph: {
     type: "website",
     siteName: "HireFlow AI",
-    title: "HireFlow AI — interactive resumes, 2-click screening",
+    title: "HireFlow AI — screen a stack of resumes in an afternoon",
     description:
-      "One shareable interactive profile for candidates. Auto-match, rank, and screen resumes for recruiters.",
+      "Bulk-upload resumes, get interactive profiles ranked against your open roles, and decide in a couple of clicks.",
   },
   twitter: {
     card: "summary_large_image",
     title: "HireFlow AI",
-    description: "Interactive resumes for candidates. 2-click screening for recruiters.",
+    description: "Bulk resume screening with interactive profiles. You make every hiring call.",
   },
 };
 
