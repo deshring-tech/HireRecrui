@@ -303,13 +303,6 @@ export default function CandidateWizard({
         </div>
       )}
 
-      {mode === "create" && !recruiterName && (
-        <div className="mb-6 text-sm bg-brand-50 text-brand-700 border border-brand-100 rounded-xl px-4 py-3">
-          Build your interactive profile once and get a shareable link to send to any recruiter or add to your
-          applications — no account needed.
-        </div>
-      )}
-
       <div className="flex items-center gap-2 mb-8">
         <StepDot active={step >= 1} />
         <div className="h-px w-8 bg-slate-200" />
@@ -554,7 +547,16 @@ export default function CandidateWizard({
                   shareable profile.{" "}
                   {recruiterName
                     ? "It will be shared with the recruiter above, and I understand a human makes the final hiring decision."
-                    : "I control who I share the link with."}
+                    : "I control who I share the link with."}{" "}
+                  I agree to the{" "}
+                  <a href="/terms" target="_blank" rel="noreferrer" className="text-brand-600 hover:underline">
+                    Terms
+                  </a>{" "}
+                  and{" "}
+                  <a href="/privacy" target="_blank" rel="noreferrer" className="text-brand-600 hover:underline">
+                    Privacy Policy
+                  </a>
+                  .
                 </span>
               </label>
             </div>

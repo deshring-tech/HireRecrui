@@ -60,6 +60,10 @@ function CandidateEntry() {
           </div>
         )}
 
+        {/* Someone arriving cold (from the home page, or off a dead recruiter link)
+            needs to know what they're about to get before filling in a form. */}
+        {ctx && (selfServe || !ctx.valid) && <SelfServeIntro />}
+
         {/* Self-serve mode: build a shareable profile with no recruiter. */}
         {ctx && selfServe && <CandidateWizard mode="create" />}
 
@@ -79,5 +83,48 @@ function CandidateEntry() {
         {ctx && !selfServe && !ctx.valid && <CandidateWizard mode="create" />}
       </section>
     </main>
+  );
+}
+
+function SelfServeIntro() {
+  return (
+    <div className="mb-10">
+      <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">
+        Turn your resume into one interactive link.
+      </h1>
+      <p className="mt-2 text-slate-500">
+        Send it to any employer instead of another PDF — and see when someone opens it. No account needed, and
+        it&apos;s free.
+      </p>
+
+      <div className="mt-6 grid sm:grid-cols-3 gap-4">
+        <IntroStep number="1" title="Paste or upload your resume">
+          PDF, DOCX or plain text. We pull out your skills and experience.
+        </IntroStep>
+        <IntroStep number="2" title="Add your projects">
+          Links, screenshots or docs — the work a resume can&apos;t show.
+        </IntroStep>
+        <IntroStep number="3" title="Share your link">
+          Employers can ask it questions about your experience and get answers from your profile.
+        </IntroStep>
+      </div>
+
+      <p className="mt-6 text-xs text-slate-400">
+        You&apos;ll also get a private link to edit or delete your profile at any time. Keep it — it&apos;s the only
+        way back in.
+      </p>
+    </div>
+  );
+}
+
+function IntroStep({ number, title, children }: { number: string; title: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <div className="w-7 h-7 rounded-full bg-brand-50 text-brand-700 border border-brand-100 grid place-items-center text-xs font-semibold mb-2">
+        {number}
+      </div>
+      <h2 className="font-semibold text-slate-800 text-sm">{title}</h2>
+      <p className="mt-1 text-sm text-slate-500">{children}</p>
+    </div>
   );
 }

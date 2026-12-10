@@ -47,6 +47,7 @@ export const updateJob = (id: string, patch: Partial<Job>) => getStore().updateJ
 // users
 export const getUserByEmail = (email: string) => getStore().getUserByEmail(email);
 export const getUserById = (id: string) => getStore().getUserById(id);
+export const pingDatabase = () => getStore().ping();
 export const addUser = (u: User) => getStore().addUser(u);
 export const updateUser = (id: string, patch: Partial<User>) => getStore().updateUser(id, patch);
 
@@ -64,3 +65,14 @@ export const deleteResetToken = (token: string) => getStore().deleteResetToken(t
 export const addNotification = (n: Notification) => getStore().addNotification(n);
 export const listNotifications = (audience: string) => getStore().listNotifications(audience);
 export const markNotificationsRead = (audience: string) => getStore().markNotificationsRead(audience);
+
+// deletion (policy lives in lib/deletion.ts)
+export const deleteCandidate = (id: string) => getStore().deleteCandidate(id);
+export const detachCandidate = (id: string) => getStore().detachCandidate(id);
+export const deleteUser = (id: string) => getStore().deleteUser(id);
+export const deleteNotificationsForAudience = (audience: string) =>
+  getStore().deleteNotificationsForAudience(audience);
+export const listAllCandidateUploads = () => getStore().listAllCandidateUploads();
+
+// admin
+export const adminRows = () => getStore().adminRows();
