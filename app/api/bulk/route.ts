@@ -14,7 +14,7 @@ const MAX_BYTES = 8 * 1024 * 1024;
 const MAX_FILES = 20;
 
 export async function POST(req: NextRequest) {
-  const limited = rateLimit(req, { bucket: "bulk", limit: 6, windowMs: 60_000 });
+  const limited = await rateLimit(req, { bucket: "bulk", limit: 6, windowMs: 60_000 });
   if (limited) return limited;
 
   const user = await getCurrentUser();

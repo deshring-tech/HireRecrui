@@ -5,7 +5,7 @@ import { createSession, verifyPassword, SESSION_COOKIE } from "@/lib/auth";
 import { rateLimit } from "@/lib/rateLimit";
 
 export async function POST(req: NextRequest) {
-  const limited = rateLimit(req, { bucket: "login", limit: 10, windowMs: 60_000 });
+  const limited = await rateLimit(req, { bucket: "login", limit: 10, windowMs: 60_000 });
   if (limited) return limited;
 
   const { email, password } = await req.json();

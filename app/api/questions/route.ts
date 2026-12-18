@@ -11,7 +11,7 @@ const FALLBACK_QUESTIONS = [
 ];
 
 export async function POST(req: NextRequest) {
-  const limited = rateLimit(req, { bucket: "questions", limit: 15, windowMs: 60_000 });
+  const limited = await rateLimit(req, { bucket: "questions", limit: 15, windowMs: 60_000 });
   if (limited) return limited;
 
   const body = await req.json();

@@ -5,7 +5,7 @@ import { answerFromProfile } from "@/lib/algo";
 import { rateLimit } from "@/lib/rateLimit";
 
 export async function POST(req: NextRequest) {
-  const limited = rateLimit(req, { bucket: "ask", limit: 20, windowMs: 60_000 });
+  const limited = await rateLimit(req, { bucket: "ask", limit: 20, windowMs: 60_000 });
   if (limited) return limited;
 
   const { candidateId, question } = await req.json();

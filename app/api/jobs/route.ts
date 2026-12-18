@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "crypto";
 import { addJob, listJobs, Job } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
+import { reportError } from "@/lib/monitor";
 
 export async function GET() {
   const user = await getCurrentUser();
@@ -30,7 +31,7 @@ export async function POST(req: NextRequest) {
   try {
     await addJob(job);
   } catch (err) {
-    console.error("[jobs] create failed:", (err as Error).message);
+    await reportError("job.create", err, { recruiterId: user.id });
     return NextResponse.json(
       { error: "Couldn't save the role. If you just updated the app, run the latest database migration." },
       { status: 500 }

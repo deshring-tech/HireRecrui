@@ -5,6 +5,7 @@ import { notifyStatusChange } from "@/lib/notify";
 import { forRecruiter } from "@/lib/candidateView";
 import { releaseCandidateFromRecruiter } from "@/lib/deletion";
 import { rateLimit } from "@/lib/rateLimit";
+import { reportError } from "@/lib/monitor";
 
 // Never cache: candidate status and view counts change as recruiters act.
 export const dynamic = "force-dynamic";
@@ -55,7 +56,7 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
 // Removes a candidate from the recruiter's pipeline: bulk-uploaded résumés are
 // deleted; profiles the candidate submitted are detached and stay theirs.
 export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
-  const limited = rateLimit(req, { bucket: "candidate-release", limit: 30, windowMs: 60_000 });
+  const limited = await rateLimit(req, { bucket: "candidate-release", limit: 30, windowMs: 60_000 });
   if (limited) return limited;
 
   const user = await getCurrentUser();
@@ -71,7 +72,7 @@ export async function DELETE(req: NextRequest, { params }: { params: { id: strin
     const outcome = await releaseCandidateFromRecruiter(candidate);
     return NextResponse.json({ ok: true, outcome });
   } catch (err) {
-    console.error("[candidates] release failed:", (err as Error).message);
+    await reportError("candidate.release", err, { candidateId: candidate.id, recruiterId: user.id });
     return NextResponse.json({ error: "Couldn't remove this candidate. Please try again." }, { status: 500 });
   }
 }

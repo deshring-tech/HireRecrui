@@ -9,7 +9,7 @@ const MAX_BYTES = 8 * 1024 * 1024;
 const MAX_EXTRACTED_CHARS = 4000;
 
 export async function POST(req: NextRequest) {
-  const limited = rateLimit(req, { bucket: "upload", limit: 30, windowMs: 60_000 });
+  const limited = await rateLimit(req, { bucket: "upload", limit: 30, windowMs: 60_000 });
   if (limited) return limited;
 
   const formData = await req.formData();

@@ -5,7 +5,7 @@ import { sendEmail } from "@/lib/email";
 import { rateLimit } from "@/lib/rateLimit";
 
 export async function POST(req: NextRequest) {
-  const limited = rateLimit(req, { bucket: "request-reset", limit: 5, windowMs: 60_000 });
+  const limited = await rateLimit(req, { bucket: "request-reset", limit: 5, windowMs: 60_000 });
   if (limited) return limited;
 
   const { email } = await req.json();
