@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { pingDatabase } from "@/lib/db";
 import { rateLimit } from "@/lib/rateLimit";
+import { reportError } from "@/lib/monitor";
 
 export const dynamic = "force-dynamic";
 
@@ -14,7 +15,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const limited = rateLimit(req, { bucket: "keepalive", limit: 5, windowMs: 60_000 });
+  const limited = await rateLimit(req, { bucket: "keepalive", limit: 5, windowMs: 60_000 });
   if (limited) return limited;
 
   try {
@@ -22,7 +23,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ ok: true, at: new Date().toISOString() });
   } catch (err) {
     // A non-2xx status shows up as a failed run in Vercel → Cron Jobs.
-    console.error("[keepalive] database ping failed:", (err as Error).message);
+    await reportError("keepalive.ping", err);
     return NextResponse.json({ ok: false }, { status: 503 });
   }
 }

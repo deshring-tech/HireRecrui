@@ -1,3 +1,4 @@
+import { reportError } from "@/lib/monitor";
 import { randomUUID } from "crypto";
 import path from "path";
 import fs from "fs/promises";
@@ -92,7 +93,7 @@ export async function deleteUploads(urls: string[]): Promise<number> {
     }
     return names.length;
   } catch (err) {
-    console.error("[storage] upload deletion failed:", (err as Error).message);
+    await reportError("storage.delete", err);
     return 0;
   }
 }

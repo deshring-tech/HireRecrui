@@ -4,7 +4,7 @@ import { hashPassword } from "@/lib/auth";
 import { rateLimit } from "@/lib/rateLimit";
 
 export async function POST(req: NextRequest) {
-  const limited = rateLimit(req, { bucket: "reset", limit: 10, windowMs: 60_000 });
+  const limited = await rateLimit(req, { bucket: "reset", limit: 10, windowMs: 60_000 });
   if (limited) return limited;
 
   const { token, password } = await req.json();

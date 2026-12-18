@@ -74,7 +74,7 @@ function fallbackProfile(input: {
 }
 
 export async function POST(req: NextRequest) {
-  const limited = rateLimit(req, { bucket: "generate", limit: 10, windowMs: 60_000 });
+  const limited = await rateLimit(req, { bucket: "generate", limit: 10, windowMs: 60_000 });
   if (limited) return limited;
 
   const body = await req.json();

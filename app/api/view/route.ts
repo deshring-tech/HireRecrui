@@ -7,7 +7,7 @@ import { rateLimit } from "@/lib/rateLimit";
 // Records that a profile was opened. "Was my application even looked at?" is the
 // single most-cited candidate frustration, so this makes the answer visible.
 export async function POST(req: NextRequest) {
-  const limited = rateLimit(req, { bucket: "view", limit: 60, windowMs: 60_000 });
+  const limited = await rateLimit(req, { bucket: "view", limit: 60, windowMs: 60_000 });
   if (limited) return limited;
 
   const { candidateId } = await req.json();

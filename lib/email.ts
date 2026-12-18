@@ -1,3 +1,4 @@
+import { reportError } from "@/lib/monitor";
 // Pluggable email sender. Today it logs to the server console so the whole
 // notification flow works without any external service. To go live, set
 // RESEND_API_KEY (or swap in SMTP) and fill in the marked block — nothing else
@@ -31,9 +32,9 @@ export async function sendEmail({ to, subject, body }: EmailInput): Promise<void
       }),
     });
     if (!res.ok) {
-      console.error("[email] delivery failed:", res.status, await res.text());
+      await reportError("email.send", new Error(`delivery failed: ${res.status} ${await res.text()}`));
     }
   } catch (err) {
-    console.error("[email] delivery threw:", (err as Error).message);
+    await reportError("email.send", err);
   }
 }

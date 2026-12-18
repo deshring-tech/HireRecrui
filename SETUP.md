@@ -56,3 +56,7 @@ project**. Data is kept; restore within 90 days of the pause.
 | `ADMIN_EMAILS` | Comma-separated logins allowed to open `/admin` (launch stats) | `/admin` returns 404 for everyone |
 | `LAUNCH_GOAL_RETAINED_RECRUITERS` | Target shown on the stats page (default 10) | Uses 10 |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Contact address on Privacy / Terms pages | Pages show a generic "contact us" note |
+| `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` | Rate limits counted across every serverless instance | Counted per instance — barely limits anything on Vercel |
+| `ALERT_WEBHOOK_URL` | Errors pushed to a Slack / Discord webhook | Errors sit in server logs until you go looking |
+| `SENTRY_DSN` | Errors sent to a Sentry project | Errors sit in server logs until you go looking |
+| `CRON_SECRET` | Locks `/api/cron/keepalive` to Vercel Cron | Anyone can trigger the (harmless) database ping |
